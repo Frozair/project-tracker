@@ -3,15 +3,12 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-	ssr: {
-		noExternal: ["server-only"],
-	},
-	plugins: [react({ ssr: true })],
+	plugins: [react()],
 	test: {
-		environment: "node",
+		environment: "jsdom",
 		globals: true,
 		setupFiles: ["./src/__tests__/setup.ts"],
-		environmentMatchGlobs: [["**/resolve-md-href.test.ts", "jsdom"], ["**/utils.test.ts", "jsdom"]],
+		environmentMatchGlobs: [["**/file-router.test.ts", "node"]],
 	},
 	resolve: {
 		alias: {

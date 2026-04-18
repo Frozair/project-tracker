@@ -1,16 +1,12 @@
-/// <reference types="vitest" />
-
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
 import { TRPCError } from "@trpc/server";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createCaller } from "@/server/api/root";
 import { createTRPCContext } from "@/server/api/trpc";
-
-// @vitest-environment node
 
 describe("file.readMarkdown", () => {
 	let tmpDir: string;
