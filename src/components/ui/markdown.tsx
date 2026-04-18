@@ -5,7 +5,14 @@ import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 
-export const Markdown = memo(function Markdown({ children }: { children: string }) {
+import { useMarkdownViewer } from "@/components/board/markdown-viewer-context";
+import { resolveMdHref } from "@/lib/resolve-md-href";
+
+type MarkdownProps = { children: string; basePath?: string };
+
+export const Markdown = memo(function Markdown({ children, basePath }: MarkdownProps) {
+	const viewer = useMarkdownViewer();
+
 	return (
 		<ReactMarkdown
 			remarkPlugins={[remarkGfm, remarkBreaks]}
@@ -30,11 +37,28 @@ export const Markdown = memo(function Markdown({ children }: { children: string 
 					);
 				},
 				pre: ({ children }) => <pre className="mb-2 last:mb-0">{children}</pre>,
-				a: ({ children, href }) => (
-					<a href={href} className="text-primary underline" target="_blank" rel="noopener noreferrer">
-						{children}
-					</a>
-				),
+				a: ({ children, href }) => {
+					const mdPath = resolveMdHref(href, basePath);
+					if (mdPath) {
+						return (
+							<a
+								href={href}
+								onClick={(e) => {
+									e.preventDefault();
+									viewer.open(mdPath);
+								}}
+								className="cursor-pointer text-primary underline"
+							>
+								{children}
+							</a>
+						);
+					}
+					return (
+						<a href={href} className="text-primary underline" target="_blank" rel="noopener noreferrer">
+							{children}
+						</a>
+					);
+				},
 				strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
 				blockquote: ({ children }) => (
 					<blockquote className="mb-2 border-l-2 border-muted-foreground/30 pl-3 italic last:mb-0">
