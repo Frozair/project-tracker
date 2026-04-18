@@ -55,6 +55,8 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from "@/components/ui/sheet";
+import { MarkdownViewerProvider } from "@/components/board/markdown-viewer-context";
+import { MarkdownViewerSheet } from "@/components/board/markdown-viewer-sheet";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PRIORITY_BADGE } from "@/lib/priority-colors";
@@ -286,6 +288,7 @@ export function CardDetailSheet({ cardId, boardId, onClose, onNavigate }: CardDe
 	};
 
 	return (
+		<MarkdownViewerProvider>
 		<Sheet open={!!cardId} onOpenChange={(open) => { if (!open) onClose(); }}>
 			<SheetContent className="w-full overflow-y-auto sm:max-w-2xl">
 				{!card ? (
@@ -790,6 +793,8 @@ export function CardDetailSheet({ cardId, boardId, onClose, onNavigate }: CardDe
 				)}
 			</SheetContent>
 		</Sheet>
+		<MarkdownViewerSheet />
+		</MarkdownViewerProvider>
 	);
 }
 
