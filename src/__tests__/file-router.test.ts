@@ -2,7 +2,6 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { TRPCError } from "@trpc/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createCaller } from "@/server/api/root";
@@ -61,6 +60,3 @@ describe("file.readMarkdown", () => {
 		});
 	});
 });
-
-// Silence unused-import lint for TRPCError if code-style demands explicit import:
-void TRPCError;
