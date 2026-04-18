@@ -7,6 +7,7 @@ import { checklistRouter } from "@/server/api/routers/checklist";
 import { columnRouter } from "@/server/api/routers/column";
 import { commentRouter } from "@/server/api/routers/comment";
 import { decisionRouter } from "@/server/api/routers/decision";
+import { fileRouter } from "@/server/api/routers/file";
 import { handoffRouter } from "@/server/api/routers/handoff";
 import { milestoneRouter } from "@/server/api/routers/milestone";
 import { noteRouter } from "@/server/api/routers/note";
@@ -27,6 +28,7 @@ export const appRouter = createTRPCRouter({
 	relation: relationRouter,
 	handoff: handoffRouter,
 	decision: decisionRouter,
+	file: fileRouter,
 });
 
 export type AppRouter = typeof appRouter;
